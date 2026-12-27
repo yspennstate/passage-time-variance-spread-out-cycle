@@ -1,0 +1,486 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\title{The variance exponent for exponential passage times on mesoscopic spread-out cycles}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Join two vertices of the cycle with $n$ vertices when their distance is at most $L$, give the edges independent mean-one exponential weights, and let $T_n$ be the passage time from $0$ to $\lfloor n/3\rfloor$. We prove that $\Var(T_n)=nL^{-3+o(1)}$ as $L\to\infty$, uniformly over $L\le n^{1-\delta}$ for each fixed $\delta\in(0,1)$. Dey and Kim bounded the variance below by a constant times $n/L^4$ and above by a constant times $n(\log L)^2/L^3$, and proposed the exponent $-3$. The new part is the lower bound. It comes from a short time interval in which, with probability at least a small negative power of $L$, the infection advances farther than usual, together with growth from the far end, which converts that advance into a drop of the conditional mean of the passage time.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\leavevmode\phantomsection\label{def:model}Let $n$ and $L$ be positive integers with $2L<n$. The \emph{spread-out cycle} has vertex set $\Z/n\Z$, identified with $\{0,1,\ldots,n-1\}$, and an edge between $i$ and $j$ when $1\le\min(|i-j|,n-|i-j|)\le L$. The edge weights $\omega_e$ are independent exponential variables of mean one. \leavevmode\phantomsection\label{def:T}Put $m=\lfloor n/3\rfloor$ and let $T_n$ be the minimum of $\sum_{e\in\pi}\omega_e$ over paths $\pi$ from $0$ to $m$. The range $L$ may depend on $n$, and we do not show it in the notation $T_n$. We write $\Prob$, $\E$ and $\Var$ for probability, expectation and variance, and $\log$ for the natural logarithm. We write $a\ll b$ when $a/b\to0$, $a\asymp b$ when $a/b$ is bounded above and below by positive constants, and $a\vee b$ for the larger of $a$ and $b$.
+
+\subsection*{The question}
+\leavevmode\phantomsection\label{def:source}Dey and Kim \cite{DK} study these graphs, with range $\ell=L$ and Weibull weights of shape $\theta$; the present weights are the case $\theta=1$. For $\theta=1$, target $u_n=\lfloor n/3\rfloor$ and $\ell=\lfloor n^\alpha\rfloor$ with $\alpha\in\{0.25,0.30,0.35,0.40\}$, they simulated the variance and reported the following \cite[Section~9, item~1]{DK}:
+\begin{quote}
+``If the variance scaled strictly as $n/\ell^3$, the ratio $R_n:=\ell^3\cdot\operatorname{Var}(T_n)/n$ would be approximately constant. Instead, Figure~2 exhibits a slow decay across all trajectories, and the data points nearly collapse when plotted against $\ell$. This suggests $\operatorname{Var}(T_n)\asymp n\ell^{-3+o(1)}$.''
+\end{quote}
+For general $\theta$ they also write \cite[Remark~1.3]{DK}: ``Up to logarithmic corrections, the true variance is expected to scale as $n\ell^{-1-2/\theta+o(1)}$.''
+
+\subsection*{What was known}
+\leavevmode\phantomsection\label{def:known}Dey and Kim call the range $1\ll L\ll n$ \emph{mesoscopic} and $L$ proportional to $n$ \emph{macroscopic}. In the mesoscopic range, \cite[Theorem~1.2(b)]{DK} gives, at $\theta=1$ and for a target at any fixed fraction $u\in(0,1/2)$ of the cycle,
+\[
+ C^{-1}\Bigl(\frac{n}{L^4}\vee\frac1{L^2}\Bigr)\le\Var(T_n)\le C\,\frac{n(\log L)^2}{L^3}
+\]
+for a constant $C$ and all large $n$. For $L\le n^{1/2}$ the two sides differ by a factor of order $L(\log L)^2$, and by \cite[Remark~1.3]{DK} the perturbation argument behind the lower bound loses one power of $L$. The same work gives the first order of $T_n$ when $L\log L\ll n$, a central limit theorem when $L\ll n^{1/4}(\log n)^{-3/2}$, and, when $L/n$ tends to a constant in $(0,1/2)$, a non-Gaussian limit for $(2L-1)T_n-\log n$ \cite[Theorems~1.2 and~1.5]{DK}. For fixed $L$ on the line, passage times have Gaussian or stable limits depending on the weight law \cite{DKline}. The mean-field theorem of \cite[Theorem~1.4]{DKmf} assumes a uniform absolute spectral gap. That assumption fails when $L=o(n)$, since the eigenvalue $L^{-1}\sum_{j=1}^L\cos(2\pi j/n)$ of the random walk with these steps tends to one. \leavevmode\phantomsection\label{def:cyl}In another quasi-one-dimensional geometry, cylinders of width $h_n\to\infty$ in $\Z^d$, the variance lies between constant multiples of $n/h_n^{d-1}$ and $n$ for the weight laws treated in \cite[Proposition~1.3]{CD}.
+
+\subsection*{Result}
+\begin{theorem}\label{th:main}\leavevmode\phantomsection\label{def:main}
+For all $\delta\in(0,1)$ and $\varepsilon>0$ there are constants $L_0$, $c_1>0$ and $C_1>0$ such that
+\begin{equation}\label{eq:main}
+ c_1\,\frac{n}{L^{3+\varepsilon}}\le\Var(T_n)\le C_1\,\frac{n(\log L)^2}{L^3}
+\end{equation}
+for all integers $n$ and $L$ with $L_0\le L\le n^{1-\delta}$. \leavevmode\phantomsection\label{def:seq}Consequently, if $L=L_n\to\infty$ and $L_n\le n^{1-\delta}$, then
+\begin{equation}\label{eq:exponent}
+ \lim_{n\to\infty}\frac{\log\bigl(\Var(T_n)/n\bigr)}{\log L_n}=-3 .
+\end{equation}
+\end{theorem}
+In particular $\Var(T_n)=n^{1-3\alpha+o(1)}$ for $L=\lfloor n^\alpha\rfloor$ with $\alpha\in(0,1)$, which includes the four values simulated in \cite{DK}. At $\alpha=1/3$ the variance is $n^{o(1)}$.
+
+\subsection*{Idea of the proof}
+Place vertex $i$ at position $\beta i/L$ and multiply times by $2Lc$, where the constants $\beta$ and $c$ are chosen so that the infection front moves at speed one. For an infected set $A$ the quantity $r(A)=\log\sum_{x\in A}e^x$ serves as the position of its front. Fix a small $\kappa>0$ and a time $t$ of order $\log L$. From an arbitrary set $A$, with probability at least $L^{-2\kappa}$, some site near $r(A)+t+\kappa\log L$ is infected by time $t$. To prove this we follow families of infected sites in a window that moves slightly faster than speed one, and bound their number from below by a branching process.
+
+We then compare the mean time still needed to reach the far end, from $A$ and from that advanced site. The comparison uses an independent infection grown from the far end until it comes close. It shows that the advance saves at least $t+\frac{\kappa}{2}\log L$, so the conditional mean of the passage time drops by at least $\frac\kappa2\log L$. On an interval of rescaled length $X$ there are about $X/t$ disjoint time blocks in which this can happen. Orthogonality of martingale increments gives a variance of order at least $XL^{-2\kappa}\log L$. A comparison of the two arcs of the cycle costs only $O(\log L)$ in standard deviation. The upper bound, which is of the same order as that of \cite{DK}, follows by resampling groups of edges.
+
+Section~\ref{sec:setup} fixes the rescaling and collects elementary estimates. Section~\ref{sec:growth} treats growth in a moving window, Section~\ref{sec:drop} the variance on an interval, and Section~\ref{sec:cycle} returns to the cycle. Section~\ref{sec:open} lists open problems.
+
+\section{Rescaling and elementary estimates}\label{sec:setup}
+\leavevmode\phantomsection\label{def:beta}Let $\phi(z)=\sinh(z)/z$ with $\phi(0)=1$, let $\beta$ be the positive solution of $\beta\phi'(\beta)=\phi(\beta)$, equivalently of $\tanh\beta=\beta/2$, and put $c=\phi(\beta)$. \leavevmode\phantomsection\label{def:q}Put $q=\log L$ and $\lambda=1/(2Lc)$. All statements in Sections~\ref{sec:setup}--\ref{sec:cycle} are for $L$ sufficiently large.
+
+\leavevmode\phantomsection\label{def:grid}Let $\Lambda=(\beta/L)\Z$. By an \emph{interval} $\mathcal I$ we mean the graph whose vertices, called \emph{sites}, are finitely many consecutive points of $\Lambda$, two sites being joined when their distance is at most $\beta$. Thus $\mathcal I$ is a piece of the range-$L$ line graph in which vertex $i$ sits at position $\beta i/L$. Each edge has an independent exponential weight of rate $\lambda$, which is $2Lc$ times a mean-one weight. \leavevmode\phantomsection\label{def:tau}For nonempty sets of sites $A,B$ let $\tau(A,B)$ be the minimal weight of a path in $\mathcal I$ from $A$ to $B$; braces are omitted for single sites. As a function of the weights, $\tau(A,B)=\tau(B,A)$. For a set $C$ of sites its \emph{internal diameter} is $\max_{x,y\in C}$ of the minimal weight of a path from $x$ to $y$ inside $C$. \leavevmode\phantomsection\label{def:norm}We write $\|Z\|_p=(\E|Z|^p)^{1/p}$ and $z_+=\max(z,0)$.
+
+\leavevmode\phantomsection\label{def:infection}The \emph{infection} from $A$ is the increasing family $A_v=\{y:\tau(A,y)\le v\}$, $v\ge0$, with $A_0=A$. Because the weights are exponential and memoryless, $(A_v)$ is the Markov chain in which a site $y$ outside the current set is added at rate $\lambda$ times the number of its neighbors in the set. We realize it with independent Poisson processes of rate $\lambda$, one for each ordered pair of neighbors $(x,y)$: a ring, called an \emph{arrow} from $x$ to $y$, infects $y$ if $x$ is infected. In this representation the infections from all initial sets are coupled and increasing in the initial set, using fewer arrows gives smaller sets, and the process may be restarted from its current set at any stopping time. The first time at which the infection from $A$ meets $B$ has the law of $\tau(A,B)$.
+
+\leavevmode\phantomsection\label{def:r}For a finite nonempty $A\subset\Lambda$ put
+\[
+ r(A)=\log\sum_{x\in A}e^x .
+\]
+Then $x\le r(A)$ for every $x\in A$, and $-B=\{-x:x\in B\}$ denotes the reflection of $B$. \leavevmode\phantomsection\label{def:F}Let $\Xi_L=\{\pm\beta j/L:1\le j\le L\}$ be the set of steps and set
+\[
+ F_L(b)=\lambda\sum_{\xi\in\Xi_L}e^{b\xi},\qquad F(b)=\frac{\phi(\beta b)}{c}.
+\]
+Then $F(1)=F'(1)=1$ and $F''>0$, and by Riemann sum estimates $F_L^{(j)}=F^{(j)}+O(1/L)$ for $j=0,1,2$, uniformly for $b$ in compact sets. Moreover $cF_L(1)=L^{-1}\sum_{j=1}^L\cosh(\beta j/L)\ge1$.
+
+\begin{lemma}\label{lem:paths}\leavevmode\phantomsection\label{def:paths}
+Let $\rho\ge0$. For disjoint nonempty sets of sites $A,B$,
+\begin{equation}\label{eq:first}
+ \Prob\{\tau(A,B)\le\rho\}\le\frac{e^\beta}{2L}\exp\{r(A)+r(-B)+\rho F_L(1)\}.
+\end{equation}
+For the infection from $A$,
+\begin{equation}\label{eq:mass}
+ \E\,e^{r(A_\rho)}\le e^{r(A)+\rho F_L(1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The sum of the weights along a given path of $k$ edges is at most $\rho$ with probability at most $(\lambda\rho)^k/k!$. \leavevmode\phantomsection\label{def:walks}To prove \eqref{eq:first}, take $x\in A$, $y\in B$ and $k\ge1$, and let $w_k(x,y)$ be the number of walks of $k$ steps from $x$ to $y$ with steps $\xi_1,\ldots,\xi_k\in\Xi_L$. Along each such walk $e^{\xi_1+\cdots+\xi_k}=e^{y-x}$. The last step is determined by the first $k-1$ and satisfies $e^{\xi_k}\le e^\beta$. Hence
+\[
+ w_k(x,y)\le e^{x-y}e^{\beta}\Bigl(\sum_{\xi\in\Xi_L}e^{\xi}\Bigr)^{k-1}=e^{x-y}e^\beta\bigl(F_L(1)/\lambda\bigr)^{k-1}.
+\]
+The event in \eqref{eq:first} requires a self-avoiding path from some $x\in A$ to some $y\in B$ of weight at most $\rho$. Enlarging the set of such paths to all walks,
+\[
+ \Prob\{\tau(A,B)\le\rho\}\le\sum_{x\in A,\,y\in B}\sum_{k\ge1}w_k(x,y)\frac{(\lambda\rho)^k}{k!}
+ \le\sum_{x\in A,\,y\in B}e^{x-y+\beta}\,\frac{\lambda}{F_L(1)}\,e^{\rho F_L(1)} .
+\]
+Since $\lambda/F_L(1)=1/(2LcF_L(1))\le1/(2L)$, this is \eqref{eq:first}. For \eqref{eq:mass}, bound $\Prob\{y\in A_\rho\}$ by the sum over $x\in A$ and over all walks from $x$ to $y$, including the walk with no step, of $(\lambda\rho)^k/k!$. Multiply by $e^y$ and sum over $y$. The walks of $k$ steps from $x$ contribute at most $e^x(F_L(1)/\lambda)^k(\lambda\rho)^k/k!$.
+\end{proof}
+The same observation about a single infection bounds jumps of $r$: a newly infected site is within distance $\beta$ of an infected one, so one infection multiplies $e^{r(A_v)}$ by at most $1+e^\beta$.
+
+\leavevmode\phantomsection\label{def:cliqueset}A set of $M\le L+1$ consecutive sites is a \emph{clique}: all its pairs are edges.
+
+\begin{lemma}\label{lem:clique}\leavevmode\phantomsection\label{def:clique}
+Consider the infection inside a clique of $M$ sites, using only its edges.
+\begin{enumerate}
+\item[(i)] \leavevmode\phantomsection\label{def:count}Starting from $k_0<M$ infected sites, the mean time until a specified uninfected site is infected equals
+\begin{equation}\label{eq:clique}
+ \frac{1}{\lambda(M-k_0)}\sum_{j=k_0}^{M-1}\frac1j .
+\end{equation}
+\item[(ii)] \leavevmode\phantomsection\label{def:diam}If $L/4\le M\le L+1$, the internal diameter $\Delta$ of the clique satisfies $\|\Delta\|_4\le C_0q$ for a constant $C_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+With $j$ infected sites the time to the next infection is exponential of rate $\lambda j(M-j)$, these times are independent, and each new site is uniform among the uninfected ones. They are also independent of the order in which the sites are infected. The specified site is still uninfected when $j$ sites are infected with probability $(M-j)/(M-k_0)$. Hence the mean is $\sum_{j=k_0}^{M-1}\frac{M-j}{M-k_0}\cdot\frac1{\lambda j(M-j)}$, which is \eqref{eq:clique}. \leavevmode\phantomsection\label{def:waits}For (ii), fix a site $x_0$. The diameter is at most twice the time needed to infect the whole clique from $x_0$. That time is a sum of independent exponentials $E_j$, $1\le j<M$, with means $1/(\lambda j(M-j))$. Since $\|E_j\|_4=24^{1/4}\E E_j$, the triangle inequality gives a bound $24^{1/4}\sum_{j}\E E_j=24^{1/4}\,\frac{2}{\lambda M}\sum_{j=1}^{M-1}\frac1j=O(q)$.
+\end{proof}
+
+\begin{lemma}\label{lem:greedy}\leavevmode\phantomsection\label{def:greedy}
+There is a constant $C_1'$ such that for every interval with at least $L$ sites and all of its sites $x,y$,
+\begin{equation}\label{eq:greedy}
+ \|\tau(x,y)\|_4\le C_1'\,(|x-y|+q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start at $x$. While the current site is more than $L$ indices from $y$, follow the cheapest of the edges leading towards $y$ by $k$ indices with $L/4\le k\le L/2$. There are at least $L/8$ such edges, so the weight used is exponential of rate at least $\lambda L/8=1/(16c)$. These edges have not been examined at earlier steps. Each step advances at least $\beta/4$, so there are at most $4|x-y|/\beta+1$ steps. Their total has fourth-moment norm $O(|x-y|+1)$.
+
+\leavevmode\phantomsection\label{def:region}When the current site $z$ is within $L$ indices of $y$, let $R$ be the set of all sites of the interval within $L$ indices of $y$. It depends only on $y$, contains $z$, and has between $L$ and $2L+1$ sites. If it has at most $L+1$ sites it is a clique. Otherwise its first $L+1$ and its last $L+1$ sites are two intersecting cliques which cover it. In both cases $\tau(z,y)$ is at most the sum of the internal diameters of at most two fixed cliques, and Lemma~\ref{lem:clique}(ii) applies. The triangle inequality gives \eqref{eq:greedy}; no independence between the two stages is needed.
+\end{proof}
+
+\section{Growth in a moving window}\label{sec:growth}
+\leavevmode\phantomsection\label{def:window}For $x\in\R$ the \emph{window with center $x$} is the set of points of $\Lambda$ in $[x-\beta/2,x+\beta/2)$. It has exactly $L$ points and is a clique in any interval containing it. \leavevmode\phantomsection\label{def:d}Fix $\kappa\in(0,1/20)$ and put
+\[
+ d=\frac{\kappa}{1000(1+c)},\qquad N=\lfloor L^{1-2d}\rfloor,\qquad H=\lfloor L^{1-d}\rfloor .
+\]
+
+\begin{lemma}\label{lem:period}\leavevmode\phantomsection\label{def:period}
+For every sufficiently large $K$ there are $s>0$ and $J\in\N$, independent of $L$, such that the following holds for all large $L$, all $x\in\R$ and all $u$ with $|u-1|\le4/K$. Suppose that at the start $v_0$ of a period $(v_0,v_0+s]$ we have $z\le H$ infected sites in the window with center $x$, chosen according to the history $\mathcal H$ up to time $v_0$, and that the interval contains every point of $\Lambda$ within $J\beta$ of this window. Then, using the arrows of the period and independent auxiliary randomness, one can select $Z'$ distinct sites of the window with center $x+us$, all infected by time $v_0+s$, such that
+\[
+ \E(Z'\mid\mathcal H)=\mu z,\qquad\Var(Z'\mid\mathcal H)\le J^2z,\qquad
+ \mu=\exp\Bigl\{s\Bigl(1-u-\frac d{2K}\Bigr)\Bigr\}.
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:walk}\emph{A branching walk.} Consider particles on $\Lambda$ which never die, each giving birth at rate $\lambda$, for every $\xi\in\Xi_L$, to a particle displaced from it by $\xi$. Starting from one particle at $y$, the expected number of descendants in generation $k$ at time $v$ whose ancestral steps are $\xi_1,\ldots,\xi_k$, in this order, is $(\lambda v)^k/k!$. Expanding, we obtain for every real $b$ and every set $I$ of displacements that the expected number of particles in $y+I$ at time $v$, the initial particle included, is
+\begin{equation}\label{eq:tilt}
+ e^{vF_L(b)}\,\E\bigl[e^{-b\Gamma_v}\ind\{\Gamma_v\in I\}\bigr],
+\end{equation}
+\leavevmode\phantomsection\label{def:tilted}where $\Gamma$ is the compound Poisson process started at zero which makes each jump $\xi\in\Xi_L$ at rate $\lambda e^{b\xi}$.
+
+\emph{The expected number in the moving window.} Choose $b$ with $F'(b)=u$. For large $K$ such a $b$ exists and $|b-1|=O(|u-1|)$, since $F'(1)=1$ and $F''>0$. Taylor's formula gives $F(b)-bu\ge1-u-C(u-1)^2$, which is at least $1-u-d/(8K)$ for large $K$. Let $y$ be in the window with center $x$ and let $I$ be the set of displacements which take $y$ into the window with center $x+us$. Then $I\subset[us-\beta,us+\beta]$, so by \eqref{eq:tilt} the expected number of particles in the latter window at time $s$ is at least
+\begin{equation}\label{eq:lower}
+ \exp\Bigl\{s\Bigl(1-u-\frac{d}{8K}\Bigr)-C-\frac{Cs}{L}\Bigr\}\,\Prob\{\Gamma_s\in I\},
+\end{equation}
+\leavevmode\phantomsection\label{def:const}with constants $C$ not depending on $s$, $L$, $u$, $x$ or $y$.
+
+\leavevmode\phantomsection\label{def:local}\emph{A local estimate.} We show that $\Prob\{\Gamma_s\in I\}\ge e^{-o(s)}$ as $s\to\infty$, uniformly for $L$ large in terms of $s$. Let $a_0=\lceil s^{2/3}\rceil$. The variable $\Gamma_{s-a_0}$ has mean $(s-a_0)F_L'(b)=(s-a_0)u+O(1)$ if $L\ge s$, and variance $(s-a_0)F_L''(b)=O(s)$. Hence with probability at least $1/2$ it is within $O(\sqrt s)$ of $u(s-a_0)$. On this event let $\zeta=x+us-y-\Gamma_{s-a_0}$, the displacement still needed to reach the center of the target; then $|\zeta|\le 3a_0$ for large $s$. Fix an integer $j_0>6/\beta$. Ask that each of the $a_0$ unit time intervals in $(s-a_0,s]$ contain exactly $j_0$ jumps, each within $\beta/(4j_0a_0)$ of $\zeta/(j_0a_0)$. Then $\Gamma_s$ is within $\beta/4$ of $x+us-y$ and so lies in $I$. Since $|\zeta/(j_0a_0)|\le 3/j_0<\beta/2$, for large $L$ there are at least $L/(4j_0a_0)$ points of $\Xi_L$ in the allowed range. Each jump takes a given value in $\Xi_L$ with probability at least a constant times $1/L$, so it is allowed with probability at least a constant times $1/a_0$. The probability of exactly $j_0$ jumps in a unit interval is bounded below. By independence of increments,
+\[
+ \Prob\{\Gamma_s\in I\}\ge\tfrac12\exp\{-O(a_0\log a_0)\}=e^{-o(s)} .
+\]
+Consequently we may fix $s$ large, and then take $L$ large, so that \eqref{eq:lower} is at least $2\mu$ for all $u,x,y$.
+
+\emph{Truncation.} \leavevmode\phantomsection\label{def:family}Call a particle together with its descendants a \emph{family}, and stop all births in a family once it has $J$ members, the first one included. The size of an untruncated family at time $s$ is geometric with parameter $e^{-s/c}$, because each particle gives birth at total rate $2L\lambda=1/c$; its second moment is at most $2e^{2s/c}$. Hence truncation lowers the expected number in the target window by at most $2e^{2s/c}/J$. As $\mu\ge\exp\{-s(4+d)/K\}$, we can fix $J$, independent of $L$, so large that this loss is at most $\mu/2$, and also $J\ge\mu$. The truncated expectation is then at least $3\mu/2$.
+
+\leavevmode\phantomsection\label{def:embed}\emph{Embedding in the infection.} Let $y_1,\ldots,y_z$ be the given sites and \emph{reserve} all of them. We build one family for each, in order. The family of $y_i$ starts with $y_i$ at time $v_0$. For each member we watch the arrows out of it from the time it joins until $v_0+s$. An arrow to a site which is not reserved adds that site to the family and reserves it; no further arrows are examined once the family has $J$ members. An arrow to a reserved site causes the whole family to be discarded; its reservations remain. Members are within $(J-1)\beta$ of $y_i$, so all their neighbors belong to the interval. Every member is infected by the time it joins.
+
+The arrows out of a site are examined only by the family which has that site as a member, and a site belongs to at most one family. Hence, conditionally on $\mathcal H$ and on the earlier families, the family of $y_i$ coincides, until the first arrow to a reserved site, with a truncated family of the branching walk. There are at most $Jz$ reserved sites in all. A family makes at most $J$ proposals, each with a step uniform on $\Xi_L$ and independent of the past, so it is discarded with conditional probability at most $J^2z/(2L)$. \leavevmode\phantomsection\label{def:ni}Let $n_i$ be the number of members in the window with center $x+us$ at time $v_0+s$, with $n_i=0$ if the family is discarded. Its conditional mean $\bar\mu_i$ is at least the truncated expectation minus $J\cdot J^2z/(2L)\le J^3H/(2L)=o(1)$. Thus $\bar\mu_i\ge\mu$ for large $L$. Keep the $n_i$ sites of this family with probability $\mu/\bar\mu_i$, using an independent uniform variable, and discard them otherwise. The number $Z'$ of sites kept from all families is a sum of $z$ terms in $[0,J]$, each of conditional mean $\mu$ given $\mathcal H$ and the earlier families. These terms minus $\mu$ are martingale differences bounded by $J$, which gives the mean and variance of $Z'$. The sites are distinct by the reservations.
+\end{proof}
+
+\begin{proposition}\label{prop:growth}\leavevmode\phantomsection\label{def:growth}
+For every sufficiently large fixed $K$ there is a fixed $s>0$ such that, with $t=s\lceil Kq/s\rceil$, the following holds for all large $L$. Let $\mathcal I$ be an interval, $A$ a nonempty set of its sites and $r=r(A)$, and suppose that $\mathcal I$ contains all points of $\Lambda$ in $[r-3q,\,r+t+3q]$.
+\begin{enumerate}
+\item[(i)] With probability at least $L^{-2\kappa}$, the infection from $A$ reaches by time $t$ a site in $[r+t+\kappa q,\;r+t+\kappa q+\beta)$.
+\item[(ii)] \leavevmode\phantomsection\label{def:p}For every site $p$ with $|p-r-t|\le 2\beta+1$,
+\[
+ \E\,\tau(A,p)\le t+q+\frac{\kappa q}4 .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{A well filled window.} The points of $\Lambda$ below $r-2q$ have $\sum e^y\le e^{r-2q}/(1-e^{-\beta/L})=O(e^r/L)$, and no point of $A$ lies above $r$. Partition $\R$ into the intervals $[x-\beta/2,x+\beta/2)$, $x\in\beta\Z$. At most $O(q)$ of the corresponding windows meet $[r-2q,r]$, and they carry at least half of $e^r$. So one of them, with center $x$, has $\sum_{y}e^y\ge e^r/O(q)$, the sum being over its sites in $A$. \leavevmode\phantomsection\label{def:Q}Let $Q=L^a$ be their number, $0\le a\le1$. Then $Qe^{x+\beta/2}\ge e^r/O(q)$, and therefore
+\begin{equation}\label{eq:choose}
+ -\beta/2\le r-x\le(a+d)q
+\end{equation}
+for large $L$; the left inequality holds because the window contains a point of $A$.
+
+\emph{Proof of (i).} \leavevmode\phantomsection\label{def:steps}Put
+\[
+ u=\frac{r+t+\kappa q+\beta/2-x}{t},\qquad k=t/s .
+\]
+Then $\kappa q/t\le u-1\le4/K$ by \eqref{eq:choose}. We apply Lemma~\ref{lem:period} in the $k$ successive periods of length $s$, with window centers $x,x+us,\ldots,x+uks=x+ut$. The last window is $[r+t+\kappa q,r+t+\kappa q+\beta)$. All required neighborhoods lie in $[r-3q,r+t+3q]$. Here $\mu=\exp\{s(1-u-d/(2K))\}$ lies between two positive constants smaller than one. \leavevmode\phantomsection\label{def:counts}Let $Z_0=\min(Q,N)$ and start with $Z_0$ sites of $A$ in the first window. Let $Z_{i+1}$ be the number of sites selected in period $i+1$ from the $Z_i$ sites selected before. To define $Z_i$ also after an \emph{overflow}, that is, from the first $i$ with $Z_i>H$ on, let $Z_{i+1}$ be a sum of $Z_i$ independent Bernoulli variables of mean $\mu$, with no spatial meaning. In all cases the conditional mean of $Z_{i+1}$ given the past is $\mu Z_i$ and its conditional variance is at most $J^2Z_i$. Hence $\E Z_i=Z_0\mu^i$ and
+\[
+ \Var Z_{i+1}\le J^2\E Z_i+\mu^2\Var Z_i .
+\]
+By induction $\Var Z_i\le C_\mu\E Z_i$ with $C_\mu=J^2/(\mu(1-\mu))$. Since $\E Z_i\le N=o(H)$, Chebyshev's inequality gives $\Prob\{Z_i>H\}\le C_\mu N/(H-N)^2=O(1/H)$, so the probability of an overflow in the first $k$ steps is $O(k/H)=O(q/H)$. Next, $Z_0\ge L^{a-2d}/2$, and $t(1-u)=x-r-\kappa q-\beta/2$. Hence, by \eqref{eq:choose},
+\[
+ \log\E Z_k=\log Z_0+t(1-u)-\frac{dt}{2K}\ge-(\kappa+4d)q-O(1).
+\]
+The Cauchy--Schwarz inequality gives $\Prob\{Z_k>0\}\ge(\E Z_k)^2/\E Z_k^2\ge\E Z_k/(C_\mu+\E Z_k)$, which is at least a constant times $L^{-\kappa-4d}$. Subtracting the overflow probability $O(qL^{d-1})$ leaves at least $L^{-2\kappa}$, since $4d<\kappa$ and $\kappa+5d<1$. On the event that $Z_k>0$ without overflow, a site of the last window is infected by time $t$.
+
+\emph{Proof of (ii).} \leavevmode\phantomsection\label{def:vone}First let the infection grow inside the window of \eqref{eq:choose} for time $v_1=8cdq$. Let $Q_0=\lceil L^d\rceil$. If $Q<Q_0$, then starting from one site the time needed to have $Q_0$ infected sites in the window is a sum of independent exponentials with means $1/(\lambda j(L-j))$, $1\le j<Q_0$. Its mean is at most $4c(dq+1)$ and its variance is bounded. Hence with probability $1-o(1)$ at time $v_1$ at least $\max(Q,Q_0)$ sites of the window are infected. Take $Z_0=\min(N,\max(Q,Q_0))$ of them. \leavevmode\phantomsection\label{def:slow}Now put
+\[
+ w=s\Bigl\lceil\frac{t+q+5dq}{s}\Bigr\rceil,\quad u=\frac{p-x}{w},\quad g=\exp\Bigl\{s\Bigl(1-u-\frac dK\Bigr)\Bigr\},\quad\mu=\exp\Bigl\{s\Bigl(1-u-\frac d{2K}\Bigr)\Bigr\}.
+\]
+\leavevmode\phantomsection\label{def:OK}From \eqref{eq:choose} and $|p-r-t|\le2\beta+1$,
+\begin{equation}\label{eq:gap}
+ (1-a+4d)q-O(1)\le w-(p-x)\le(1+5d)q+O_K(1).
+\end{equation}
+Since $Kq\le w\le 2Kq$, this gives $3d/(2K)\le 1-u\le 2/K$ for large $L$. Hence $g\ge e^{sd/(2K)}>1$, $\mu=ge^{sd/(2K)}$, and $\mu-g$ is bounded below. Run $w/s$ periods from time $v_1$ with window centers $x,x+us,\ldots,p$, keeping at each step at most $N$ of the sites given by Lemma~\ref{lem:period}. The neighborhoods required lie in $[r-3q,r+t+3q]$. If $z\ge Q_0$ sites are kept and $Z'$ is the number selected in the next period, then Chebyshev's inequality gives $\Prob(Z'<gz\mid\text{past})\le J^2/((\mu-g)^2z)=O(L^{-d})$. A union bound at the first period with $Z'<gz$ shows that with probability $1-O(qL^{-d})$ there is none. In that case the kept counts $Z_i$ satisfy $Z_{i+1}\ge\min(N,gZ_i)$, so the final count is at least $\min(N,Z_0g^{w/s})$. Now $\log Z_0\ge(a-2d)q-O(1)$, so by \eqref{eq:gap}
+\[
+ \log\bigl(Z_0g^{w/s}\bigr)=\log Z_0+w-(p-x)-\frac{dw}{K}\ge q-O(1)\ge\log N .
+\]
+Thus with probability $1-o(1)$, at the deterministic time $v_1+w$ there are $N$ infected sites in the window with center $p$. By Lemma~\ref{lem:clique}(i), from these the mean additional time to infect $p$ is at most $\frac{2Lc}{L-N}\sum_{j=N}^{L-1}\frac1j\le 8cdq$. \leavevmode\phantomsection\label{def:yzero}On the complementary event some site $y_0\in A$ of the first window is infected, and by Lemma~\ref{lem:greedy} the mean additional time from $y_0$ to $p$, using the arrows after time $v_1+w$, is $O_K(q)$. Altogether
+\[
+ \E\,\tau(A,p)\le v_1+w+8cdq+o(1)\cdot O_K(q)\le t+q+(5+16c)dq+o(q).
+\]
+Finally $(5+16c)d<\kappa/4$.
+\end{proof}
+
+\section{A drop of the conditional mean, and the variance on an interval}\label{sec:drop}
+\leavevmode\phantomsection\label{def:interval}Let $K$ be large, with $s$ and $t$ as in Proposition~\ref{prop:growth}. In this section the sites of $\mathcal I$ are the points of $\Lambda$ in $[0,X]$, where $X\in\Lambda$ and $X\ge16Kq$. Let $I_0$ and $I_1$ be the sets of the first and of the last $L$ sites. \leavevmode\phantomsection\label{def:h}For a nonempty set $A$ of sites put $h(A)=\E\,\tau(A,I_1)$, and say that $A$ is in the \emph{middle range} if $X/4\le r(A)\le X/2$.
+
+\begin{lemma}\label{lem:drop}\leavevmode\phantomsection\label{def:drop}
+If $A$ is in the middle range, $r=r(A)$, and $p$ is a site in $[r+t+\kappa q,r+t+\kappa q+\beta)$, then
+\begin{equation}\label{eq:drop}
+ h(A)-h(\{p\})\ge t+\frac{\kappa q}{2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:stop}Let $R=r+2t+\kappa q$. Run the infection from $I_1$ and let $\sigma$ be the first time its infected set $B$ satisfies $r(-B)\ge-R$. It is finite with finite mean. At time zero $r(-I_1)\le q-X+\beta<-R$. One infection multiplies $e^{r(-B)}$ by at most $1+e^\beta$, so
+\[
+ -R\le r(-B)\le-R+\log(1+e^\beta)\qquad\text{at time }\sigma .
+\]
+Every $b\in B$ satisfies $-b\le r(-B)$, so $B$ lies to the right of $R-\log(1+e^\beta)$, hence to the right of $p$, while $A$ lies to the left of $r<p$. Thus neither $p$ nor a point of $A$ has been reached at time $\sigma$. \leavevmode\phantomsection\label{def:fA}By the symmetry $\tau(I_1,A)=\tau(A,I_1)$ and the strong Markov property, $h(A)=\E\sigma+\E f_A(B)$, where $f_A(C)=\E\,\tau(C,A)$ for a fixed set $C$, and in the same way $h(\{p\})=\E\sigma+\E f_p(B)$. It therefore suffices to bound $f_A(C)-f_p(C)$ from below for each possible value $C$ of $B$.
+
+\emph{The time to $A$.} Put $\rho=R-r+q-\kappa q/8$, which is $O_K(q)$. By \eqref{eq:first}, applied to $A$ and $C$,
+\[
+ \Prob\{\tau(C,A)\le\rho\}\le\frac{e^\beta}{2L}\exp\{r+r(-C)+\rho F_L(1)\}=O(L^{-\kappa/8}),
+\]
+since $F_L(1)=1+O(1/L)$. Hence $f_A(C)\ge\rho-o(q)$.
+
+\emph{The time to $p$.} Reflect the interval. \leavevmode\phantomsection\label{def:offsets}The initial set $-C$ has $r(-C)=-R+\theta_2$ with $0\le\theta_2\le\log(1+e^\beta)$, and the target is $-p=-r-t-\kappa q-\theta_1$ with $0\le\theta_1<\beta$. Thus $-p-r(-C)-t=-\theta_1-\theta_2$, of absolute value at most $2\beta+1$. The reflected interval $[-X,0]$ contains $[r(-C)-3q,\,r(-C)+t+3q]$, since $X/4\le r\le X/2$ and $X\ge16Kq$. Proposition~\ref{prop:growth}(ii) gives $f_p(C)\le t+q+\kappa q/4$.
+
+Subtracting, $f_A(C)-f_p(C)\ge t+\frac{5}{8}\kappa q-o(q)$, uniformly, which gives \eqref{eq:drop}.
+\end{proof}
+
+\begin{lemma}\label{lem:line}\leavevmode\phantomsection\label{def:line}
+Let $S=\tau(I_0,I_1)$. There is $c_\kappa>0$, depending on $\kappa$ and $K$, such that for all large $L$ and all $X\ge16Kq$,
+\[
+ \Var S\ge c_\kappa XqL^{-2\kappa}.
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:mart}Let $(A_v)$ be the infection from $I_0$, continued after it reaches $I_1$, and $(\mathcal F_v)$ its filtration. By the Markov property,
+\[
+ M_v:=\E(S\mid\mathcal F_v)=(v\wedge S)+h(A_v),
+\]
+a square-integrable martingale by Lemma~\ref{lem:greedy}. Let $U_0$ be the first time with $r(A_v)\ge X/4$. Since $r(I_0)\le q+\beta<X/4$ and one infection multiplies $e^{r}$ by at most $1+e^\beta$, we have $r(A_{U_0})\le X/4+\log(1+e^\beta)$. \leavevmode\phantomsection\label{def:Uj}Let $U_j=U_0+jt$ and $k_*=\lfloor X/(8t)\rfloor$. For $j<k_*$, by \eqref{eq:mass} after $U_0$,
+\[
+ \Prob\{r(A_{U_j})>X/2\}\le(1+e^\beta)\exp\{-X/4+jtF_L(1)\}=o(1),
+\]
+uniformly in $j$ and $X$, because $jt\le X/8$ and $F_L(1)\to1$.
+
+\leavevmode\phantomsection\label{def:rj}On $\{r(A_{U_j})\le X/2\}$ the set $A_{U_j}$ is in the middle range and $U_j<S$. By Proposition~\ref{prop:growth}(i), with conditional probability at least $L^{-2\kappa}$ the set $A_{U_{j+1}}$ contains a site $p\in[r_j+t+\kappa q,r_j+t+\kappa q+\beta)$, where $r_j=r(A_{U_j})$. On that event $h(A_{U_{j+1}})\le h(\{p\})$, so by Lemma~\ref{lem:drop}
+\[
+ M_{U_{j+1}}-M_{U_j}\le t+h(\{p\})-h(A_{U_j})\le-\frac{\kappa q}{2}.
+\]
+The increments $M_{U_{j+1}}-M_{U_j}$ are orthogonal. Therefore
+\[
+ \Var S\ge\sum_{j=0}^{k_*-1}\E\bigl(M_{U_{j+1}}-M_{U_j}\bigr)^2\ge k_*\,(1-o(1))\,L^{-2\kappa}\Bigl(\frac{\kappa q}{2}\Bigr)^2 .
+\]
+Since $k_*\ge X/(16t)$ and $t\le 2Kq$, the lemma follows.
+\end{proof}
+
+\section{The cycle}\label{sec:cycle}
+\leavevmode\phantomsection\label{def:D}Fix $\delta\in(0,1)$ and let $L\le n^{1-\delta}$. Put $D=\beta m/L$ and $Y_n=2LcT_n$, so that $Y_n$ is the passage time from $0$ to $m$ with weights of rate $\lambda$. Note that $D$ is of order $n/L$ and $n/L\ge L^{\delta/(1-\delta)}$. All $o(\cdot)$ and $O(\cdot)$ below are as $L\to\infty$, uniformly in $n$; in particular $q=o(D)$. \leavevmode\phantomsection\label{def:arcs}Let $I_0=\{0,\ldots,L-1\}$ and $I_1=\{m,\ldots,m+L-1\}$, and let $S$ and $W$ be the passage times from $I_0$ to $I_1$ along the arcs $\{0,\ldots,m+L-1\}$ and $\{m,\ldots,n+L-1\}$ (indices modulo $n$). For large $L$ both arcs carry exactly the edges of an interval. Let $\Delta_0,\Delta_1$ be the internal diameters of $I_0,I_1$.
+
+\begin{lemma}\label{lem:transfer}\leavevmode\phantomsection\label{def:transfer}
+For every sufficiently large $K$,
+\begin{equation}\label{eq:transfer}
+ \|Y_n-S\|_2=O_K(q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Comparison with the arcs.} We have
+\begin{equation}\label{eq:sandwich}
+ \min(S,W)\le Y_n\le S+\Delta_0+\Delta_1 .
+\end{equation}
+The right inequality is clear. For the left, take a minimizing path from $0$ to $m$, and its portion from the last visit to $I_0$ before the first visit to $I_1$ up to that first visit. There is no edge from $I_0$ to $I_1$, and no edge between the two components $\{L,\ldots,m-1\}$ and $\{m+L,\ldots,n-1\}$ of the complement of $I_0\cup I_1$. So the interior of this portion lies in one component, and the portion lies in one of the two arcs. Hence $|Y_n-S|\le(S-W)_++\Delta_0+\Delta_1$, and $\|\Delta_i\|_2=O(q)$ by Lemma~\ref{lem:clique}(ii).
+
+\emph{The long arc.} In positions, $I_1$ lies in $[D,D+\beta]$ and the copy of $I_0$ at the end of the long arc lies in $[\beta n/L,\beta n/L+\beta]$. Since $\beta n/L\ge3D$, \eqref{eq:first} gives
+\[
+ \Prob\{W\le 3D/2\}\le\frac{e^\beta}{2L}\exp\Bigl\{2q+\beta-2D+\tfrac32DF_L(1)\Bigr\}\le e^{-D/4},
+\]
+because $F_L(1)=1+O(1/L)$ and $q=o(D)$.
+
+\emph{The short arc.} \leavevmode\phantomsection\label{def:pieces}Cut the vertices $0,\ldots,m$ into consecutive intervals of $\ell_*=\lceil (t+8q)L/\beta\rceil$ steps, the last one absorbing the remainder, so that it has between $\ell_*$ and $2\ell_*-1$ steps. Neighboring intervals share an endpoint. Let $V_k$ be the passage time between the endpoints of the $k$th interval, inside that interval, and $V=\sum_kV_k$. Then $S\le V$, and the $V_k$ are independent since the intervals have disjoint edge sets. By Lemma~\ref{lem:greedy}, $\|V_k\|_4=O_K(q)$ for every $k$.
+
+\leavevmode\phantomsection\label{def:inner}Consider an interval other than the last. Let $a$ and $p$ be its sites $\lceil 4qL/\beta\rceil$ steps inside its left and right ends. Then $|p-a-t|\le 2\beta/L$, and the interval contains $[a-3q,a+t+3q]$. Proposition~\ref{prop:growth}(ii), with $A=\{a\}$, gives $\E\tau(a,p)\le t+q+\kappa q/4$, and Lemma~\ref{lem:greedy} bounds the mean times from the ends of the interval to $a$ and from $p$ by $C q$. Hence $\E V_k\le t+C_2q$, where $C$ and $C_2$ do not depend on $K$. There are at most $D/(t+8q)$ such intervals, and the last one has mean $O_K(q)$. Since $(t+C_2q)/(t+8q)\to(K+C_2)/(K+8)$, choosing $K$ large in terms of $C_2$ gives $\E V\le 5D/4$ for large $L$.
+
+The number of intervals is $O_K(D/q)$. In the expansion of the fourth power of a sum of independent centered variables only fourth powers and products of two squares survive, so
+\[
+ \E(V-\E V)^4=O_K\bigl((D/q)^2q^4\bigr)=O_K(D^2q^2).
+\]
+Since $(S-3D/2)_+\le(V-\E V-D/4)_+$,
+\[
+ \E(S-3D/2)_+^2\le(4/D)^2\,\E(V-\E V)^4=O_K(q^2).
+\]
+\emph{Conclusion.} We have $(S-W)_+\le(S-3D/2)_++(3D/2-W)_+$, and $\|(3D/2-W)_+\|_2\le(3D/2)e^{-D/8}=o(1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}\leavevmode\phantomsection\label{def:upper}
+$\Var Y_n=O(nq^2/L)$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:groups}Cut the cycle into $G=\lceil 3n/L\rceil$ groups of consecutive vertices, of sizes $\lfloor n/G\rfloor$ or $\lceil n/G\rceil$; for large $L$ these sizes are between $L/4$ and $L/2$. Each edge joins some $x$ to $x+k$ modulo $n$ with $1\le k\le L$, in exactly one way; assign it to the group of $x$. The weights of different groups are independent. Let $Y_n^{(i)}$ be obtained by replacing the weights of group $i$ by independent copies. The edges of group $i$ have both endpoints in the union $\mathcal U_i$ of the groups $i,\ldots,i+4$, taken cyclically. Take a minimizing path for the original weights. If it uses edges of group $i$, replace its portion from the first vertex of the first such edge to the last vertex of the last such edge by a minimizing path inside $\mathcal U_i$ for the new weights. Hence $Y_n^{(i)}\le Y_n+\Delta^{(i)}(\mathcal U_i)$, where $\Delta^{(i)}$ is the internal diameter for the new weights. In the same way $Y_n\le Y_n^{(i)}+\Delta(\mathcal U_i)$. The union of two consecutive groups is a clique of at least $L/2$ sites, and $\mathcal U_i$ is covered by a chain of four such cliques. Lemma~\ref{lem:clique}(ii) gives $\E(Y_n-Y_n^{(i)})^2=O(q^2)$. \leavevmode\phantomsection\label{def:reveal}Now reveal the groups one at a time, and let $\mathcal G_i$ be generated by the first $i$. The martingale differences of $\E(Y_n\mid\mathcal G_i)$ are $\E(Y_n-Y_n^{(i)}\mid\mathcal G_i)$, so
+\[
+ \Var Y_n\le\sum_{i=1}^{G}\E\bigl(Y_n-Y_n^{(i)}\bigr)^2=O(Gq^2).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Choose $\kappa<\min(1/20,\delta/2,\varepsilon/2)$, and then $K$ large enough for Proposition~\ref{prop:growth} and Lemma~\ref{lem:transfer}. The arc $\{0,\ldots,m+L-1\}$ is an interval of length $X=D+\beta(L-1)/L\ge16Kq$. By Lemma~\ref{lem:line}, $\Var S\ge c_\kappa DqL^{-2\kappa}$. By \eqref{eq:transfer},
+\[
+ \sqrt{\Var Y_n}\ge\sqrt{\Var S}-\|Y_n-S\|_2\ge\sqrt{c_\kappa DqL^{-2\kappa}}-O_K(q).
+\]
+Here $qL^{2\kappa}/D\to0$, since $D$ is at least a constant times $L^{\delta/(1-\delta)}$ and $2\kappa<\delta$. Hence $\Var Y_n\ge\frac14c_\kappa DqL^{-2\kappa}$. Dividing by $(2Lc)^2$ and using Lemma~\ref{lem:upper}, we find positive constants with
+\[
+ c_1\,\frac{nq}{L^{3+2\kappa}}\le\Var(T_n)\le C_1\,\frac{nq^2}{L^3}.
+\]
+Since $2\kappa<\varepsilon$, this implies \eqref{eq:main}. For \eqref{eq:exponent}, take logarithms of \eqref{eq:main} divided by $n$, then divide by $\log L$: the limit inferior is at least $-3-\varepsilon$ for every $\varepsilon>0$ and the limit superior is at most $-3$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+\emph{The logarithmic factor.} \leavevmode\phantomsection\label{def:noisy}For noisy pulled fronts built from $\mathsf N$ particles, Brunet, Derrida, Mueller and Munier give a non-rigorous theory in which the diffusion constant of the front position is of order $(\log\mathsf N)^{-3}$ \cite[(6b)]{BDMM}. The present model is not one of those treated there. If $L$ plays the role of $\mathsf N$, the analogy suggests
+\[
+ \Var(T_n)\asymp\frac{n}{L^3(\log L)^3}\;?
+\]
+Is this correct? Theorem~\ref{th:main} leaves a factor $L^{\varepsilon}(\log L)^2$ between its two bounds.
+
+\emph{Longer ranges.} What is the order of $\Var(T_n)$ when $L=n^{1-o(1)}$, and how does it pass to the macroscopic regime, where $(2L-1)T_n$ has fluctuations of order one? The first order of $T_n$ changes at $L$ of order $n/\log n$ \cite[Theorem~1.7]{DK}. The restriction $L\le n^{1-\delta}$ enters the proof above through the requirement $qL^{2\kappa}=o(D)$.
+
+\emph{Central limit theorem.} Dey and Kim expect Gaussian fluctuations for all $L\ll n/\log n$ \cite[Remark~1.4]{DK}, and attribute the restriction $L\ll n^{1/4+o(1)}$ in their theorem to the variance lower bound. For which ranges does the lower bound \eqref{eq:main}, combined with their block decomposition or otherwise, give the limit theorem?
+
+\emph{Other targets and weights.} The proof treats the target $\lfloor n/3\rfloor$ and exponential weights. Does $\Var(T_n)=nL^{-3+o(1)}$ hold for the target $\lfloor n/2\rfloor$, where the two arcs have the same length? For Weibull weights of shape $\theta\ne1$, where memorylessness is not available for the weights themselves, is the variance $nL^{-1-2/\theta+o(1)}$, as expected in \cite[Remark~1.3]{DK}?
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the program \texttt{code/small.py} are at \url{https://github.com/yspennstate/passage-time-variance-spread-out-cycle}. No data set is used. The accompanying script \texttt{code/small.py} checks, on small graphs, the inequalities \eqref{eq:sandwich}, the formula \eqref{eq:clique} and the equality of passage-time moments in the two directions. The proofs do not depend on it. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments and the first draft. Claude Sonnet 5.6 (Anthropic) re-derived the proofs in a separate session, verified that they apply to the whole range $L\le n^{1-\delta}$, checked the references and prepared the final text. Before that text was written, another Claude Sonnet 5.6 session had read the first draft critically. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BDMM} E. Brunet, B. Derrida, A. H. Mueller and S. Munier. A phenomenological theory giving the full statistics of the position of fluctuating pulled fronts. \arx{cond-mat/0512021}. \doi{10.1103/PhysRevE.73.056126}.
+\bibitem{CD} S. Chatterjee and P. S. Dey. Central limit theorem for first-passage percolation time across thin cylinders. \arx{0911.5702v4}.
+\bibitem{DKline} P. S. Dey and D. Kim. First-passage percolation on spread-out line graphs: microscopic regime. \arx{2607.28865v2}.
+\bibitem{DK} P. S. Dey and D. Kim. Phase transition and fluctuation results for first-passage percolation on spread-out cycle graphs. \arx{2609.00110v1}.
+\bibitem{DKmf} P. S. Dey and D. Kim. Mean-field fluctuations for first-passage percolation with symmetric kernels. \arx{2611.17234v1}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$n$, $L$ & Number of vertices of the cycle and range of its edges. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}\\[5pt]
+Spread-out cycle, $\Z/n\Z$ & Graph on the cycle joining vertices at cyclic distance at most $L$; here $\Z$ denotes the integers. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}\\[5pt]
+$\omega_e$ & Mean-one exponential weight of the edge $e$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}\\[5pt]
+$i$, $j$ & Vertices of the cycle, and later running indices. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}\\[5pt]
+$m$, $T_n$ & Target vertex $\lfloor n/3\rfloor$ and passage time from $0$ to it in original time. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\[5pt]
+$\pi$ & A path between the two points; inside the cosine sum of the introduction, the usual circle constant. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\[5pt]
+$\Prob$, $\E$, $\Var$, $\log$ & Probability, expectation, variance and natural logarithm. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\[5pt]
+$\ll$, $\asymp$, $\vee$ & Ratio tending to zero, same order up to constants, and the larger of two numbers. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\[5pt]
+$\lfloor\cdot\rfloor$ & Rounding down to an integer. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\[5pt]
+$\ell$, $\theta$, $\alpha$, $u_n$, $R_n$, $\operatorname{Var}$ & In the quoted source: range, Weibull shape, range exponent, target vertex, variance ratio and variance. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:source]{p.~\pageref*{def:source}}}\\[5pt]
+Mesoscopic, macroscopic & The regimes $1\ll L\ll n$ and $L$ proportional to $n$. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:known]{p.~\pageref*{def:known}}}\\[5pt]
+$C$, $u$ & Constant and relative target position in the earlier variance bounds. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:known]{p.~\pageref*{def:known}}}\\[5pt]
+$h_n$, $d$, $\Z^d$ & Width, dimension and lattice in the quoted result on thin cylinders. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:cyl]{p.~\pageref*{def:cyl}}}\\[5pt]
+$\delta$, $\varepsilon$ & Gap in the allowed range of $L$ and loss in the lower exponent. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:main]{p.~\pageref*{def:main}}}\\[5pt]
+$L_0$, $c_1$, $C_1$ & Threshold and constants in the variance bounds of the main theorem. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:main]{p.~\pageref*{def:main}}}\\[5pt]
+$L_n$ & Sequence of ranges tending to infinity in the exponent statement. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[def:seq]{p.~\pageref*{def:seq}}}\\[5pt]
+$\phi$, $\beta$, $c$ & Uniform step transform, its critical parameter and the value of the transform there. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:beta]{p.~\pageref*{def:beta}}}\\[5pt]
+$q$, $\lambda$ & Logarithm of $L$ and the rate $1/(2Lc)$ of rescaled weights and arrows. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:q]{p.~\pageref*{def:q}}}\\[5pt]
+$\Lambda$ & Grid of positions with spacing $\beta/L$. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:grid]{p.~\pageref*{def:grid}}}\\[5pt]
+Interval $\mathcal I$, site & Line graph on consecutive grid points, with edges up to distance $\beta$, and its vertices. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:grid]{p.~\pageref*{def:grid}}}\\[5pt]
+$\tau(A,B)$ & Passage time between the sets $A$ and $B$ with rescaled weights. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:tau]{p.~\pageref*{def:tau}}}\\[5pt]
+$x$, $y$ & Sites, or positions on the line. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:tau]{p.~\pageref*{def:tau}}}\\[5pt]
+$C$ & A set of sites whose internal diameter is being defined. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:tau]{p.~\pageref*{def:tau}}}\\[5pt]
+Internal diameter & Largest passage time between two points of a set using paths inside it. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:tau]{p.~\pageref*{def:tau}}}\\[5pt]
+$\|Z\|_p$, $z_+$ & Norm of order $p$ of a random variable and positive part of a number. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:norm]{p.~\pageref*{def:norm}}}\\[5pt]
+Infection, $A_v$, $A_0$, $v$ & Set reached from $A$ by time $v$; the set at time zero is $A$ itself. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:infection]{p.~\pageref*{def:infection}}}\\[5pt]
+Arrow & Ring of the Poisson clock of an ordered pair of neighbors. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:infection]{p.~\pageref*{def:infection}}}\\[5pt]
+$r(A)$, $-B$ & Logarithm of the exponential mass of $A$ and reflection of the set $B$. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:r]{p.~\pageref*{def:r}}}\\[5pt]
+$e$ & Base of the natural exponential; as an edge subscript or in an edge sum the letter is instead an edge. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:r]{p.~\pageref*{def:r}}}\\[5pt]
+$\Xi_L$ & Set of the $2L$ possible steps. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}\\[5pt]
+$F_L$, $F$, $F'$, $F''$, $b$ & Jump rate transform on the grid, its limit, the two derivatives of the limit and their argument. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}\\[5pt]
+$\rho$ & A time horizon or time bound. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:paths]{p.~\pageref*{def:paths}}}\\[5pt]
+$w_k(x,y)$, $\xi$, $\xi_1$, $\xi_k$ & Number of walks of $k$ steps between two sites, a step, and the first and last steps of a walk. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:walks]{p.~\pageref*{def:walks}}}\\[5pt]
+Clique, $M$ & Set of consecutive sites all of whose pairs are edges, and its size. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:cliqueset]{p.~\pageref*{def:cliqueset}}}\\[5pt]
+$k_0$ & Initial number of infected sites in a clique. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:count]{p.~\pageref*{def:count}}}\\[5pt]
+$\Delta$, $C_0$ & Internal diameter of a clique and the constant in its moment bound. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:diam]{p.~\pageref*{def:diam}}}\\[5pt]
+$x_0$, $E_j$ & Fixed starting site and the successive waiting times in a clique. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:waits]{p.~\pageref*{def:waits}}}\\[5pt]
+$C_1'$ & Constant in the point-to-point moment bound. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:greedy]{p.~\pageref*{def:greedy}}}\\[5pt]
+$z$, $R$ & Current site and final region in the proof of the point-to-point bound. & \hyperref[sec:setup]{\S\ref*{sec:setup}} & \mbox{\hyperref[def:region]{p.~\pageref*{def:region}}}\\[5pt]
+Window, center & The $L$ grid points in a half-open interval of length $\beta$ around a center. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:window]{p.~\pageref*{def:window}}}\\[5pt]
+$\R$ & The real line. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:window]{p.~\pageref*{def:window}}}\\[5pt]
+$\kappa$, $d$ & Small displacement parameter and population slack. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:d]{p.~\pageref*{def:d}}}\\[5pt]
+$N$, $H$ & Cap on retained sites and overflow threshold. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:d]{p.~\pageref*{def:d}}}\\[5pt]
+$K$, $s$, $J$, $\N$ & Time constant, period length, family size cap and the positive integers. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:period]{p.~\pageref*{def:period}}}\\[5pt]
+$x$, $u$, $v_0$, period & Window center, its velocity, starting time of a period and the time block itself. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:period]{p.~\pageref*{def:period}}}\\[5pt]
+$z$, $Z'$, $\mathcal H$, $\mu$ & Number of starting sites, number selected, history and mean number per starting site. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:period]{p.~\pageref*{def:period}}}\\[5pt]
+$y$, $I$, $\Gamma_v$ & Starting point, set of displacements and position of the tilted walk at time $v$. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:walk]{p.~\pageref*{def:walk}}}\\[5pt]
+$\ind\{\cdot\}$ & Indicator of an event or condition. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[eq:tilt]{p.~\pageref*{eq:tilt}}}\\[5pt]
+$\Gamma$ & Compound Poisson process with tilted jump rates, started at zero. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:tilted]{p.~\pageref*{def:tilted}}}\\[5pt]
+$C$ & Constants in the moving window estimate, not depending on the time, range, velocity or sites. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:const]{p.~\pageref*{def:const}}}\\[5pt]
+$\Gamma_s$, $\Gamma_{s-a_0}$ & Tilted walk at the end of a period and at the start of the steering time. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:local]{p.~\pageref*{def:local}}}\\[5pt]
+$a_0$, $j_0$, $\zeta$ & Steering time, jumps per unit time and displacement still needed. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:local]{p.~\pageref*{def:local}}}\\[5pt]
+Family & A particle together with its descendants, truncated at a fixed number of members. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:family]{p.~\pageref*{def:family}}}\\[5pt]
+$y_1$, $y_i$, $y_z$ & The given starting sites in the infection, one for each family. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:embed]{p.~\pageref*{def:embed}}}\\[5pt]
+Reserved site & A starting site or a site already used by a family. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:embed]{p.~\pageref*{def:embed}}}\\[5pt]
+$n_i$, $\bar\mu_i$ & Output of one family and its conditional mean. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:ni]{p.~\pageref*{def:ni}}}\\[5pt]
+$t$ & Duration in the growth estimate, a multiple of the period length. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:growth]{p.~\pageref*{def:growth}}}\\[5pt]
+$\lceil\cdot\rceil$ & Rounding up to an integer. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:growth]{p.~\pageref*{def:growth}}}\\[5pt]
+$r$ & Logarithm of the exponential mass of the initial set. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:growth]{p.~\pageref*{def:growth}}}\\[5pt]
+$p$ & Target site in the mean time estimate. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:p]{p.~\pageref*{def:p}}}\\[5pt]
+$Q$, $a$ & Number of points of the initial set in the chosen window and its exponent. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:Q]{p.~\pageref*{def:Q}}}\\[5pt]
+$k$ & Number of periods in the growth argument. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:steps]{p.~\pageref*{def:steps}}}\\[5pt]
+$Z_0$, $Z_i$, $Z_{i+1}$, $Z_k$, overflow & Counts of selected sites initially and after successive periods; overflow is the first excess over the threshold. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:counts]{p.~\pageref*{def:counts}}}\\[5pt]
+$C_\mu$ & Constant bounding variance by mean for the counts. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:counts]{p.~\pageref*{def:counts}}}\\[5pt]
+$v_1$, $Q_0$ & Initial growth time inside the window and the first count to be reached. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:vone]{p.~\pageref*{def:vone}}}\\[5pt]
+$w$, $g$ & Duration of the slower run and the guaranteed growth factor per period. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:slow]{p.~\pageref*{def:slow}}}\\[5pt]
+$O_K(\cdot)$ & Order bound whose implied constant may depend on $K$. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:OK]{p.~\pageref*{def:OK}}}\\[5pt]
+$y_0$ & Infected site of the initial set used on the failure event. & \hyperref[sec:growth]{\S\ref*{sec:growth}} & \mbox{\hyperref[def:yzero]{p.~\pageref*{def:yzero}}}\\[5pt]
+$X$ & Length of the interval studied. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:interval]{p.~\pageref*{def:interval}}}\\[5pt]
+$I_0$, $I_1$ & On an interval, the sets of the first and of the last $L$ sites. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:interval]{p.~\pageref*{def:interval}}}\\[5pt]
+$h(A)$, middle range & Mean time from $A$ to the last sites, and the middle band of its mass logarithm. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\[5pt]
+$R$, $\sigma$, $B$ & Stopping level, stopping time and infected set of the infection from the far end. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:stop]{p.~\pageref*{def:stop}}}\\[5pt]
+$C$, $f_A$, $f_p$ & A possible value of the stopped set and the mean times from it to the initial set and to the site. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:fA]{p.~\pageref*{def:fA}}}\\[5pt]
+$\theta_1$, $\theta_2$ & Bounded offsets of the reflected target and of the reflected mass. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:offsets]{p.~\pageref*{def:offsets}}}\\[5pt]
+$S$, $c_\kappa$ & Passage time from the first to the last sites and the constant in its variance bound. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:line]{p.~\pageref*{def:line}}}\\[5pt]
+$M_v$, $\mathcal F_v$ & Conditional mean of the passage time and filtration of the infection. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:mart]{p.~\pageref*{def:mart}}}\\[5pt]
+$\wedge$ & Minimum of two numbers. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:mart]{p.~\pageref*{def:mart}}}\\[5pt]
+$U_0$, $U_j$, $k_*$ & First sampling time, later sampling times and their number. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:Uj]{p.~\pageref*{def:Uj}}}\\[5pt]
+$A_{U_j}$, $r_j$ & Infected set at a sampling time and the logarithm of its exponential mass. & \hyperref[sec:drop]{\S\ref*{sec:drop}} & \mbox{\hyperref[def:rj]{p.~\pageref*{def:rj}}}\\[5pt]
+$D$, $Y_n$ & Position of the target and rescaled passage time on the cycle. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:D]{p.~\pageref*{def:D}}}\\[5pt]
+$O(\cdot)$, $o(\cdot)$ & Order bounds; on the cycle they are taken as $L$ grows, uniformly in $n$. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:D]{p.~\pageref*{def:D}}}\\[5pt]
+$I_0$, $I_1$ & On the cycle, the blocks of $L$ vertices starting at $0$ and at $m$. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:arcs]{p.~\pageref*{def:arcs}}}\\[5pt]
+$S$, $W$ & Passage times between the two blocks along the short and long arcs. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:arcs]{p.~\pageref*{def:arcs}}}\\[5pt]
+$\Delta_0$, $\Delta_1$ & Internal diameters of the two blocks. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:arcs]{p.~\pageref*{def:arcs}}}\\[5pt]
+$\ell_*$ & Number of steps in each piece of the short arc. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:pieces]{p.~\pageref*{def:pieces}}}\\[5pt]
+$V_k$, $V$ & Times across the pieces of the short arc and their sum. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:pieces]{p.~\pageref*{def:pieces}}}\\[5pt]
+$a$, $p$ & The two inner sites of a piece. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:inner]{p.~\pageref*{def:inner}}}\\[5pt]
+$C_2$ & Constant, not depending on $K$, in the mean time across a piece. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:inner]{p.~\pageref*{def:inner}}}\\[5pt]
+$G$, $\mathcal U_i$ & Number of vertex groups and union of five consecutive groups. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:groups]{p.~\pageref*{def:groups}}}\\[5pt]
+$Y_n^{(i)}$, $\Delta^{(i)}$ & Passage time and internal diameter after resampling one group. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:groups]{p.~\pageref*{def:groups}}}\\[5pt]
+$\mathcal G_i$ & Information carried by the first groups of weights. & \hyperref[sec:cycle]{\S\ref*{sec:cycle}} & \mbox{\hyperref[def:reveal]{p.~\pageref*{def:reveal}}}\\[5pt]
+$\mathsf N$ & Number of particles in the quoted theory of noisy fronts. & \hyperref[sec:open]{\S\ref*{sec:open}} & \mbox{\hyperref[def:noisy]{p.~\pageref*{def:noisy}}}\\[5pt]
+\bottomrule
+\end{longtable}
+\end{document}
